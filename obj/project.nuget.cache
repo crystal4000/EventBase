@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "vu5N6+7T7CM=",
+  "success": true,
+  "projectFilePath": "/Users/nefer/Desktop/Coursera/EventEase/EventEase.csproj",
+  "expectedPackageFiles": [
+    "/Users/nefer/.nuget/packages/microsoft.aspnetcore.app.internal.assets/10.0.3/microsoft.aspnetcore.app.internal.assets.10.0.3.nupkg.sha512"
+  ],
+  "logs": []
+}

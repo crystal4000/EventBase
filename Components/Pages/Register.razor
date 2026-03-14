@@ -1,0 +1,90 @@
+@page "/register/{EventId:int}"
+@inject SessionService SessionService
+@inject NavigationManager Navigation
+
+@rendermode InteractiveServer
+
+<div class="page-header">
+    <h1>Register for Event</h1>
+</div>
+
+<div class="register-card">
+    <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" @bind="FullName" placeholder="Jane Doe" />
+       @if (IsSubmitAttempted && string.IsNullOrWhiteSpace(FullName))
+{
+    <span class="error">Full name is required.</span>
+}
+    </div>
+    <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" @bind="Email" placeholder="jane@example.com" />
+        @if (IsSubmitAttempted && !IsValidEmail(Email))
+{
+    <span class="error">Please enter a valid email address.</span>
+}
+    </div>
+    <div class="form-group">
+        <label>Company</label>
+        <input type="text" @bind="Company" placeholder="Acme Corp" />
+       @if (IsSubmitAttempted && string.IsNullOrWhiteSpace(Company))
+{
+    <span class="error">Company is required.</span>
+}
+    </div>
+    <button class="btn-submit" @onclick="HandleSubmit">Confirm Registration</button>
+
+  @if (IsSuccess)
+{
+    <p class="success-msg">✅ You're registered! Redirecting...</p>
+}
+</div>
+
+@code {
+    [Parameter] public int EventId { get; set; }
+
+   private string FullName { get; set; } = "";
+private string Email { get; set; } = "";
+private string Company { get; set; } = "";
+private bool IsSubmitAttempted { get; set; } = false;
+private bool IsSuccess { get; set; } = false;
+
+    private bool IsValidEmail(string email)
+    {
+        if (string.IsNullOrWhiteSpace(email)) return false;
+        try
+        {
+            var addr = new System.Net.Mail.MailAddress(email);
+            return addr.Address == email.Trim();
+        }
+        catch { return false; }
+    }
+
+    private bool IsFormValid() =>
+        !string.IsNullOrWhiteSpace(FullName) &&
+        IsValidEmail(Email) &&
+        !string.IsNullOrWhiteSpace(Company);
+
+  private async Task HandleSubmit()
+{
+    IsSubmitAttempted = true;
+    if (IsFormValid())
+    {
+        SessionService.SetUser(FullName, Email, Company);
+        SessionService.RegisterForEvent(EventId);
+        IsSuccess = true;
+        ResetForm();
+        await Task.Delay(1500);
+        Navigation.NavigateTo("/attendance");
+    }
+}
+
+private void ResetForm()
+{
+    FullName = "";
+    Email = "";
+    Company = "";
+    IsSubmitAttempted = false;
+}
+}

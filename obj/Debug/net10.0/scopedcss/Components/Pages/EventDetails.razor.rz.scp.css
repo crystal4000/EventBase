@@ -1,0 +1,44 @@
+.details-card[b-xg12afn7lj] {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 600px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.details-card h2[b-xg12afn7lj] {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 1rem;
+}
+
+.details-info[b-xg12afn7lj] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.details-description[b-xg12afn7lj] {
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.btn-register[b-xg12afn7lj] {
+  display: inline-block;
+  background-color: #e94560;
+  color: white;
+  padding: 0.65rem 1.5rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.btn-register:hover[b-xg12afn7lj] {
+  background-color: #c73652;
+}

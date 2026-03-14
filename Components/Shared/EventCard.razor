@@ -1,0 +1,34 @@
+<div class="event-card">
+    <div class="event-card-header">
+        <span class="event-badge">Upcoming</span>
+    </div>
+    <div class="event-card-body">
+        <h3 class="event-name">@DisplayName</h3>
+        <div class="event-info">
+            <span>📅 @DisplayDate</span>
+            <span>📍 @DisplayLocation</span>
+        </div>
+    </div>
+    <div class="event-card-footer">
+        <a href="/details/@EventId" class="btn-view">View Details</a>
+    </div>
+</div>
+
+@code {
+    [Parameter] public int EventId { get; set; }
+    [Parameter] public string EventName { get; set; } = "";
+    [Parameter] public DateTime EventDate { get; set; }
+    [Parameter] public string Location { get; set; } = "";
+
+    private string DisplayName => string.IsNullOrWhiteSpace(EventName) 
+        ? "Unnamed Event" 
+        : EventName;
+
+    private string DisplayLocation => string.IsNullOrWhiteSpace(Location) 
+        ? "Location TBD" 
+        : Location;
+
+    private string DisplayDate => EventDate == default 
+        ? "Date TBD" 
+        : EventDate.ToString("MMMM dd, yyyy");
+}

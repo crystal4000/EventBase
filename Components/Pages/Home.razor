@@ -1,0 +1,35 @@
+﻿@page "/"
+@inject EventService EventService
+@rendermode InteractiveServer
+
+<div class="page-header">
+    <h1>Upcoming Events</h1>
+    <p>Browse and register for upcoming corporate events</p>
+</div>
+
+@if (Events is null)
+{
+    <p>Loading events...</p>
+}
+else
+{
+    <div class="events-grid">
+        @foreach (var ev in Events)
+        {
+            <EventCard @key="ev.Id"
+                       EventName="@ev.EventName"
+                       EventDate="@ev.EventDate"
+                       Location="@ev.Location"
+                       EventId="@ev.Id" />
+        }
+    </div>
+}
+
+@code {
+    private List<Event>? Events;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Events = await EventService.GetEventsAsync();
+    }
+}

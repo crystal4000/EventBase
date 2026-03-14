@@ -1,0 +1,68 @@
+@page "/attendance"
+@inject SessionService SessionService
+@inject EventService EventService
+
+@rendermode InteractiveServer
+
+<div class="page-header">
+    <h1>Attendance Tracker</h1>
+    <p>Events you've registered for</p>
+</div>
+
+@if (!SessionService.IsRegistered)
+{
+    <div class="empty-state">
+        <p>You haven't registered for any events yet.</p>
+        <a href="/" class="btn-home">Browse Events</a>
+    </div>
+}
+else
+{
+    <div class="session-banner">
+        <p>👤 <strong>@SessionService.UserName</strong> — @SessionService.UserEmail</p>
+        <button class="btn-clear" @onclick="ClearSession">Clear Session</button>
+    </div>
+
+    @if (RegisteredEvents.Count == 0)
+    {
+        <p class="no-events">No events registered yet.</p>
+    }
+    else
+    {
+        <div class="attendance-stats">
+            <div class="stat-card">
+                <span class="stat-number">@RegisteredEvents.Count</span>
+                <span class="stat-label">Events Registered</span>
+            </div>
+        </div>
+
+        <div class="events-grid">
+            @foreach (var ev in RegisteredEvents)
+            {
+                <div class="attendance-card" @key="ev.Id">
+                    <h3>@ev.EventName</h3>
+                    <p>📅 @ev.EventDate.ToString("MMMM dd, yyyy")</p>
+                    <p>📍 @ev.Location</p>
+                    <span class="registered-badge">✅ Registered</span>
+                </div>
+            }
+        </div>
+    }
+}
+
+@code {
+    private List<Event> RegisteredEvents = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        var allEvents = await EventService.GetEventsAsync();
+        var registeredIds = SessionService.GetRegisteredEventIds();
+        RegisteredEvents = allEvents.Where(e => registeredIds.Contains(e.Id)).ToList();
+    }
+
+    private void ClearSession()
+    {
+        SessionService.ClearSession();
+        RegisteredEvents.Clear();
+    }
+}

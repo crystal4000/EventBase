@@ -1,0 +1,28 @@
+.top-nav[b-3b2gy1frrr] {
+  background-color: #1a1a2e;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand[b-3b2gy1frrr] {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: white;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.nav-links a[b-3b2gy1frrr] {
+  color: #ccc;
+  text-decoration: none;
+  margin-left: 1.5rem;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover[b-3b2gy1frrr] {
+  color: white;
+}

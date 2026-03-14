@@ -1,0 +1,40 @@
+@page "/details/{Id:int}"
+@inject EventService EventService
+@inject NavigationManager Navigation
+
+@rendermode InteractiveServer
+
+@if (CurrentEvent is not null)
+{
+    <div class="page-header">
+        <h1>Event Details</h1>
+    </div>
+
+    <div class="details-card">
+        <h2>@CurrentEvent.EventName</h2>
+        <div class="details-info">
+            <p>📅 @CurrentEvent.EventDate.ToString("MMMM dd, yyyy")</p>
+            <p>📍 @CurrentEvent.Location</p>
+            <p>🕐 @CurrentEvent.Time</p>
+            <p>👥 @CurrentEvent.SeatsAvailable Seats Available</p>
+        </div>
+        <p class="details-description">@CurrentEvent.Description</p>
+        <a href="/register/@CurrentEvent.Id" class="btn-register">Register Now</a>
+    </div>
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+    private Event? CurrentEvent;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var events = await EventService.GetEventsAsync();
+        CurrentEvent = events.FirstOrDefault(e => e.Id == Id);
+
+        if (CurrentEvent is null)
+        {
+            Navigation.NavigateTo("/not-found", replace: true);
+        }
+    }
+}

@@ -1,0 +1,5 @@
+bin/
+obj/
+wwwroot/lib/
+*.user
+.DS_Store
